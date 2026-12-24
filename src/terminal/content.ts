@@ -122,6 +122,7 @@ export const PROJECTS: Project[] = [
     description:
       'Website for an NFT collection on the Elrond blockchain: wallet login, a gallery you can filter by attribute, NFT profiles, and Discord role verification for holders.',
     repo: gh('elrondpunks-website'),
+    url: 'https://elrondpunks.com',
   },
   {
     slug: 'trending-threads',
