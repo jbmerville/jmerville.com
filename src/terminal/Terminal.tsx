@@ -41,7 +41,7 @@ const Terminal = () => {
   const dir = current && current.path !== '/' ? `~${current.path}` : '~';
 
   useEffect(() => {
-    document.title = current && current.path !== '/' ? `${current.cmd} · ${SITE.name}` : SITE.name;
+    document.title = current && current.path !== '/' ? `${current.cmd} · ${SITE.name}` : `${SITE.name}, software engineer`;
     setLog([]);
     viewRef.current?.scrollTo(0, 0);
   }, [location.pathname, current]);
@@ -70,6 +70,7 @@ const Terminal = () => {
     if (first === 'ls') return say(VIEWS.filter((v) => v.path !== '/').map((v) => v.cmd + '/').join('  '));
     if (first === 'pwd') return say(`/home/${SITE.handle}${dir.slice(1)}`);
     if (first === 'echo') return say(rest.join(' '));
+    if (/^sudo hire jean$/i.test(line)) return say("Permission granted. Type 'connect' to get started.");
     if (first === 'sudo') return say(`${SITE.handle} is not in the sudoers file. This incident will be reported.`, true);
 
     const dest = ['', 'whoami', 'home', '..'].includes(target) ? VIEWS[0] : VIEWS.find((v) => v.cmd === target);

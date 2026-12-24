@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { ART, ART_INTRO, ArtKind, Piece } from './content';
+import { ART, ART_INTRO, ArtKind, Piece, SITE } from './content';
 import { Prompt } from './views';
 
 const SKETCHES: Record<string, string> = {
@@ -14,12 +14,13 @@ const SKETCHES: Record<string, string> = {
 
 const KINDS: ArtKind[] = ['ceramics', 'art'];
 const meta = (p: Piece) => [p.medium, p.year].filter(Boolean).join(' · ');
+const alt = (p: Piece) => `${p.title}, ${p.medium || (p.kind === 'art' ? 'painting' : 'ceramic')} by ${SITE.name}`;
 
 const Tile = ({ piece, onOpen }: { piece: Piece; onOpen: () => void }) => (
   <li className="art-tile">
     <button type="button" className="art-frame" onClick={onOpen} disabled={!piece.image} aria-label={`View ${piece.title}`}>
       {piece.image ? (
-        <img src={`/${piece.image}`} alt={`${piece.title}, ${piece.medium}`} loading="lazy" />
+        <img src={`/${piece.image}`} alt={alt(piece)} loading="lazy" />
       ) : (
         <pre aria-hidden="true">{SKETCHES[piece.sketch || 'vase']}</pre>
       )}
@@ -72,7 +73,7 @@ const Art = () => {
       {open && open.image && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={`/${open.image}`} alt={`${open.title}, ${open.medium}`} />
+            <img src={`/${open.image}`} alt={alt(open)} />
             <figcaption>
               <span>
                 {open.title} {meta(open) && <span className="muted">· {meta(open)}</span>}

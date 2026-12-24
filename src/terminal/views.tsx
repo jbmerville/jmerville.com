@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 import Album from './Album';
-import { ABOUT, CAREER, CONNECT, EDUCATION, INTRO, MEMOIR, NOW, PROJECTS, SITE } from './content';
+import { ABOUT, CAREER, CAREER_INTRO, CONNECT, EDUCATION, INTRO, MEMOIR, NOW, PROJECTS, SITE } from './content';
 
 export const Prompt = ({ command }: { command: string }) => (
   <p className="prompt">
@@ -53,7 +53,7 @@ export const Home = () => (
     <div className="hero">
       <div>
         <h1>
-          {INTRO.headline}, {INTRO.role} <em>{INTRO.company}</em> {INTRO.tail}
+          {INTRO.headline}, {INTRO.role} <em>{INTRO.company}</em>.
         </h1>
         {INTRO.bio.map((p) => (
           <p key={p} className="copy">
@@ -75,7 +75,7 @@ export const Work = () => (
   <>
     <Prompt command="history --career" />
     <h1>work</h1>
-    <p className="intro muted">Newest first.</p>
+    <p className="intro muted">{CAREER_INTRO}</p>
     <div className="work-layout">
       <Career />
       <aside className="panel">
@@ -83,6 +83,7 @@ export const Work = () => (
         <h3>{EDUCATION.school}</h3>
         <p className="accent">{EDUCATION.degree}</p>
         <p className="muted">{EDUCATION.place}</p>
+        <p className="muted">{EDUCATION.note}</p>
         <Ext href={SITE.resume}>./resume.pdf</Ext>
       </aside>
     </div>
@@ -171,7 +172,7 @@ export const Connect = () => (
   <>
     <Prompt command="connect" />
     <h1>connect</h1>
-    <p className="intro muted">The fastest way to reach me is email.</p>
+    <p className="intro muted">Email is the fastest way to reach me. Write about a role, a freelance project, Memoir, or just to say hi.</p>
     <dl className="kv">
       {CONNECT.map((c) => (
         <div key={c.label}>
@@ -187,11 +188,11 @@ export const Connect = () => (
 
 export const HELP = [
   { cmd: 'whoami', desc: 'who I am (home)' },
-  { cmd: 'work', desc: 'career history and education' },
-  { cmd: 'memoir', desc: 'the company I am building' },
-  { cmd: 'projects', desc: 'side projects' },
-  { cmd: 'art', desc: 'ceramics, paintings and drawings' },
-  { cmd: 'about', desc: 'about me, and what I am up to now' },
+  { cmd: 'work', desc: "where I've worked and what I did there" },
+  { cmd: 'memoir', desc: "the photo album app I'm building" },
+  { cmd: 'projects', desc: 'side projects, mostly for fun' },
+  { cmd: 'art', desc: 'my paintings' },
+  { cmd: 'about', desc: "more about me, and what I'm up to now" },
   { cmd: 'connect', desc: 'email, github, linkedin' },
   { cmd: 'resume', desc: 'open my resume (pdf)' },
   { cmd: 'clear', desc: 'clear the output' },
