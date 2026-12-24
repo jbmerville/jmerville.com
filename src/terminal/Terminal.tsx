@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import ReactGA from 'react-ga';
-import { Link, useHistory, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import Art from './Art';
 import { SITE } from './content';
 import './terminal.css';
 import { About, Connect, Help, HELP, Home, Memoir, NotFound, Projects, Prompt, Work } from './views';
 
-const VIEWS: { path: string; cmd: string; View: () => JSX.Element }[] = [
+const VIEWS: { path: string; cmd: string; View: () => React.JSX.Element }[] = [
   { path: '/', cmd: 'whoami', View: Home },
   { path: '/work', cmd: 'work', View: Work },
   { path: '/memoir', cmd: 'memoir', View: Memoir },
@@ -29,7 +28,7 @@ interface Entry {
 
 const Terminal = () => {
   const location = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const viewRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [input, setInput] = useState('');
@@ -42,11 +41,10 @@ const Terminal = () => {
   const dir = current && current.path !== '/' ? `~${current.path}` : '~';
 
   useEffect(() => {
-    ReactGA.pageview(location.pathname + location.search);
     document.title = current && current.path !== '/' ? `${current.cmd} · ${SITE.name}` : SITE.name;
     setLog([]);
     viewRef.current?.scrollTo(0, 0);
-  }, [location.pathname, location.search, current]);
+  }, [location.pathname, current]);
 
   useEffect(() => {
     if (log.length) viewRef.current?.scrollTo({ top: viewRef.current.scrollHeight, behavior: 'smooth' });
@@ -77,7 +75,7 @@ const Terminal = () => {
     const dest = ['', 'whoami', 'home', '..'].includes(target) ? VIEWS[0] : VIEWS.find((v) => v.cmd === target);
     if (dest) {
       if (dest.path === path) return say('already here.');
-      return history.push(dest.path);
+      return navigate(dest.path);
     }
     say(isNav ? `${first}: no such file or directory: ${rest[0]}` : `zsh: command not found: ${first}. Try 'help'.`, true);
   };

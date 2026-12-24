@@ -13,17 +13,12 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
       - name: Install Dependencies
-        # No lockfile is committed and CRA 3's eslint peers conflict, so skip strict peer resolution.
-        run: npm install --legacy-peer-deps
-      - name: Cloc
-        run: npm run cloc
+        run: npm ci
       - name: Build
-        run: npm run-script build
-        env:
-          # react-scripts 3 uses webpack 4, which needs the legacy OpenSSL provider on Node 17+.
-          NODE_OPTIONS: --openssl-legacy-provider
+        run: npm run build
       - name: Build Production Artifact
         uses: actions/upload-artifact@v4
         with:

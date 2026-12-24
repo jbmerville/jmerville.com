@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1d1f22" />
     <!-- Primary Meta Tags -->
@@ -11,31 +11,32 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jbmerville.github.io/my-website/" />
+    <meta property="og:url" content="https://jmerville.com/" />
     <meta property="og:title" content="Jean Merville" />
     <meta property="og:description" content="Jean Merville, founder of Memoir and software engineer in London." />
-    <meta property="og:image" content="images/mountain.png" />
+    <meta property="og:image" content="https://jmerville.com/images/icon-512.png" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://jbmerville.github.io/my-website/" />
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:url" content="https://jmerville.com/" />
     <meta property="twitter:title" content="Jean Merville" />
     <meta property="twitter:description" content="Jean Merville, founder of Memoir and software engineer in London." />
-    <meta property="twitter:image" content="images/mountain.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta property="twitter:image" content="https://jmerville.com/images/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="manifest" href="/manifest.json" />
 
     <!-- Firebase -->
     <script defer src="https://www.gstatic.com/firebasejs/7.21.0/firebase-app.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/7.21.0/firebase-analytics.js"></script>
-    <script defer src="./init-firebase.js"></script>
+    <script defer src="/init-firebase.js"></script>
 
     <title>Jean Merville</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>You need to enable JavaScript to view this site.</noscript>
     <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>

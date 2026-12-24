@@ -1,17 +1,13 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-
-import ReactGA from 'react-ga';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 import Terminal from './terminal/Terminal';
 
-ReactGA.initialize('UA-175122635-1');
-
-export const App = () => (
-  <BrowserRouter>
-    <Terminal />
-  </BrowserRouter>
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Terminal />
+    </BrowserRouter>
+  </StrictMode>,
 );
-
-ReactDOM.render(<App />, document.getElementById('root'));
