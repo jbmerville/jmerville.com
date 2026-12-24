@@ -27,7 +27,7 @@ const spread = (left: string, leftCaption: string, right: string, rightCaption: 
 const SPREADS = [
   spread('mountains', 'the alps', 'friends', 'friends'),
   spread('sea', 'summer', 'home', 'home'),
-  spread('bridge', 'london', 'cake', 'birthday'),
+  spread('bridge', 'city trip', 'cake', 'birthday'),
 ];
 
 const center = (text: string, width: number) => {

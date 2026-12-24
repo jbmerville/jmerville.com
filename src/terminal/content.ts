@@ -1,6 +1,6 @@
 export const SITE = {
   handle: 'jean',
-  host: 'london',
+  host: 'jmerville',
   domain: 'jmerville.com',
   name: 'Jean Merville',
   resume: '/jbmerville-resume.pdf',
@@ -10,10 +10,10 @@ export const INTRO = {
   headline: 'Jean Merville',
   role: 'founder of',
   company: 'Memoir',
-  tail: 'and software engineer in London.',
+  tail: 'and software engineer.',
   bio: [
     'I build products end to end: mobile apps, web frontends and the serverless backends behind them. Before starting Memoir I spent five years as a Software Development Engineer at Amazon.',
-    'I studied Computer Science at York University in Toronto, and moved to London in 2021.',
+    'I studied Computer Science at York University in Toronto.',
   ],
 };
 
@@ -194,7 +194,6 @@ export const ABOUT = [
 export const NOW = [
   'building Memoir, full time',
   'shipping the AI arrange engine to more album templates',
-  'living in London',
 ];
 
 export const CONNECT = [
