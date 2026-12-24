@@ -276,6 +276,25 @@ h3 {
   font-size: 0.9rem;
   line-height: 1.3;
 }
+.ascii-3d {
+  width: 60ch;
+  font-size: 0.74rem;
+  line-height: 1.1;
+  white-space: pre;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.ascii-3d:active {
+  cursor: grabbing;
+}
+.ascii-3d .hi {
+  color: var(--green);
+  text-shadow: 0 0 6px rgb(168 255 96 / 0.45);
+}
+.ascii-3d .lo {
+  color: var(--dim);
+}
 .ascii-caption {
   margin: 0.5rem 0 0;
   color: var(--green);
@@ -473,6 +492,9 @@ h3 {
   }
   .ascii {
     font-size: 0.72rem;
+  }
+  .ascii-3d {
+    font-size: 0.5rem;
   }
 }
 
