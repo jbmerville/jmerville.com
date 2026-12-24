@@ -64,10 +64,6 @@ export const Home = () => (
       </div>
       <Album />
     </div>
-    <section className="block">
-      <Prompt command="history --career | head -3" />
-      <Career limit={3} />
-    </section>
   </>
 );
 
