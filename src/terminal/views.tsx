@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Link } from 'react-router-dom';
 
-import Shape3D from './Shape3D';
+import Monitor3D from './Monitor3D';
 import { ABOUT, CAREER, CAREER_INTRO, CONNECT, EDUCATION, INTRO, MEMOIR, NOW, PROJECTS, SITE } from './content';
 
 export const Prompt = ({ command }: { command: string }) => (
@@ -62,7 +62,7 @@ export const Home = () => (
         ))}
         <Open to={['work', 'memoir', 'projects', 'art', 'connect']} />
       </div>
-      <Shape3D />
+      <Monitor3D />
     </div>
   </>
 );
